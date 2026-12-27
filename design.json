@@ -1,0 +1,100 @@
+{
+  "fonts": {
+    "name_bn": "Galada",
+    "name_en": "Lobster",
+    "heading_bn": "Noto Serif Bengali",
+    "heading_en": "Unbounded",
+    "body_bn": "Hind Siliguri",
+    "body_en": "Manrope",
+    "name_size": 100,
+    "heading_size": 100
+  },
+  "colors": {
+    "palette": "orange",
+    "custom": "",
+    "theme": "auto",
+    "language": "bn",
+    "name_first": "",
+    "name_last": "",
+    "second": "",
+    "page_light": "",
+    "page_dark": "",
+    "block": ""
+  },
+  "animations": {
+    "opening": "bars",
+    "name": "glitch",
+    "helmet": "dissolve",
+    "numbers": "roll",
+    "quote": "focus",
+    "portrait": "text",
+    "services": "stack",
+    "skills": "wave",
+    "education": "fill",
+    "training": "spotlight",
+    "social": "shine",
+    "reveal": "up",
+    "helmet_seconds": 5,
+    "ticker_seconds": 34
+  },
+  "hero": {
+    "photo": "",
+    "helmet_size": 100,
+    "helmet_x": 0,
+    "helmet_y": 0,
+    "helmet_image": ""
+  },
+  "sections": [
+    {
+      "id": "about",
+      "show": true
+    },
+    {
+      "id": "work",
+      "show": true
+    },
+    {
+      "id": "skills",
+      "show": true
+    },
+    {
+      "id": "education",
+      "show": true
+    },
+    {
+      "id": "training",
+      "show": true
+    },
+    {
+      "id": "languages",
+      "show": true
+    },
+    {
+      "id": "contact",
+      "show": true
+    }
+  ],
+  "custom_css": "",
+  "logo": {
+    "image": "",
+    "height": 36,
+    "show_text": true,
+    "tab_icon": ""
+  },
+  "sizes": {
+    "text": 100,
+    "about_photo": 100,
+    "hero_photo": 100
+  },
+  "show": {
+    "language_button": true,
+    "dark_button": true,
+    "menu": true,
+    "numbers": true,
+    "quote": true,
+    "tags": true,
+    "buttons": true,
+    "ticker": true,
+    "role": true
+  }
+}

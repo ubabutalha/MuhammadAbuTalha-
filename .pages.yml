@@ -1,0 +1,1406 @@
+media:
+  input: images
+  output: /images
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  rename: safe
+content:
+- name: content
+  label: লেখা ও তথ্য
+  type: file
+  path: content.json
+  format: json
+  fields:
+  - name: numbers
+    label: সংখ্যা
+    type: object
+    fields:
+    - name: subscribers
+      label: ইউটিউব সাবস্ক্রাইবার
+      type: number
+      options:
+        min: 0
+    - name: customers
+      label: গ্রাহক সংখ্যা
+      type: number
+      options:
+        min: 0
+    - name: years
+      label: ব্যবসার বছর
+      type: number
+      options:
+        min: 0
+  - name: more_numbers
+    label: নতুন সংখ্যা যোগ করুন
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}: {value}{suffix}'
+    fields:
+    - name: value
+      label: সংখ্যা
+      type: number
+    - name: suffix
+      label: সংখ্যার পরের চিহ্ন, যেমন + বা %
+      type: string
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+    - name: home
+      label: প্রথম পাতাতেও দেখাবে (কম্পিউটারে)
+      type: boolean
+  - name: profile
+    label: পরিচয়
+    type: object
+    fields:
+    - name: first_bn
+      label: নামের প্রথম অংশ (বাংলা)
+      type: string
+    - name: first_en
+      label: নামের প্রথম অংশ (English)
+      type: string
+    - name: last_bn
+      label: নামের শেষ অংশ (বাংলা)
+      type: string
+    - name: last_en
+      label: নামের শেষ অংশ (English)
+      type: string
+    - name: quote1_bn
+      label: উক্তি, লাইন 1 (বাংলা)
+      type: string
+    - name: quote1_en
+      label: উক্তি, লাইন 1 (English)
+      type: string
+    - name: quote2_bn
+      label: উক্তি, লাইন 2 (বাংলা)
+      type: string
+    - name: quote2_en
+      label: উক্তি, লাইন 2 (English)
+      type: string
+    - name: about1_bn
+      label: পরিচিতি, অংশ 1 (বাংলা)
+      type: text
+    - name: about1_en
+      label: পরিচিতি, অংশ 1 (English)
+      type: text
+    - name: about2_bn
+      label: পরিচিতি, অংশ 2 (বাংলা)
+      type: text
+    - name: about2_en
+      label: পরিচিতি, অংশ 2 (English)
+      type: text
+    - name: photo
+      label: পরিচিতির ছবি (ফাঁকা রাখলে এখনকার ছবি)
+      type: image
+    - name: email
+      label: ইমেইল
+      type: string
+  - name: about_more
+    label: পরিচিতিতে নতুন অনুচ্ছেদ
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}'
+    fields:
+    - name: bn
+      label: বাংলা
+      type: text
+    - name: en
+      label: English
+      type: text
+  - name: services
+    label: 'সেবাসমূহ: যোগ, বদল, মুছুন'
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title_bn}'
+    fields:
+    - name: title_bn
+      label: নাম (বাংলা)
+      type: string
+    - name: title_en
+      label: নাম (English)
+      type: string
+    - name: text_bn
+      label: বর্ণনা (বাংলা)
+      type: text
+    - name: text_en
+      label: বর্ণনা (English)
+      type: text
+    - name: tags
+      label: ট্যাগ
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{bn}'
+      fields:
+      - name: bn
+        label: বাংলা
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: link
+      label: লিংক
+      type: string
+    - name: link_text
+      label: লিংকের লেখা
+      type: string
+    - name: picture
+      label: চলমান ছবি
+      type: select
+      options:
+        values:
+        - value: video
+          label: ভিডিও প্লেয়ার
+        - value: cards
+          label: কার্ড
+        - value: timeline
+          label: এডিটিং টাইমলাইন
+        - value: design
+          label: ডিজাইন
+        - value: social
+          label: সোশ্যাল মিডিয়া
+    - name: image
+      label: নিজের ছবি (দিলে চলমান ছবির জায়গায় বসবে)
+      type: image
+    - name: color
+      label: 'কার্ডের রঙের কোড, যেমন #ff951f (ফাঁকা রাখা যায়)'
+      type: string
+  - name: software
+    label: 'সফটওয়্যার: যোগ, বদল, মুছুন'
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}: {percent}%'
+    fields:
+    - name: name
+      label: নাম
+      type: string
+    - name: percent
+      label: শতাংশ
+      type: number
+      options:
+        min: 0
+        max: 100
+  - name: skills
+    label: 'অন্যান্য দক্ষতা: যোগ, বদল, মুছুন'
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}: {percent}%'
+    fields:
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+    - name: percent
+      label: শতাংশ
+      type: number
+      options:
+        min: 0
+        max: 100
+  - name: education
+    label: 'শিক্ষা (পুরোনো থেকে নতুন): যোগ, বদল, মুছুন'
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{place_bn}'
+    fields:
+    - name: period_bn
+      label: সময় বা শ্রেণি (বাংলা)
+      type: string
+    - name: period_en
+      label: সময় বা শ্রেণি (English)
+      type: string
+    - name: place_bn
+      label: প্রতিষ্ঠান (বাংলা)
+      type: string
+    - name: place_en
+      label: প্রতিষ্ঠান (English)
+      type: string
+    - name: subject_bn
+      label: বিষয় (বাংলা)
+      type: string
+    - name: subject_en
+      label: বিষয় (English)
+      type: string
+  - name: courses_place
+    label: কোর্সের প্রতিষ্ঠান
+    type: object
+    fields:
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+  - name: courses
+    label: 'কোর্স: যোগ, বদল, মুছুন'
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}'
+    fields:
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+    - name: special
+      label: বিশেষ প্রশিক্ষণ
+      type: boolean
+    - name: animation
+      label: চলমান ছবি
+      type: select
+      options:
+        values:
+        - value: mobile
+          label: মোবাইল মেরামত
+        - value: electronics
+          label: সার্কিট
+        - value: house
+          label: ঘরের বাতি
+        - value: fish
+          label: মাছ
+        - value: solar
+          label: সোলার
+        - value: gear
+          label: গিয়ার
+        - value: welding
+          label: ওয়েল্ডিং
+        - value: computer
+          label: কম্পিউটার
+    - name: image
+      label: নিজের ছবি (দিলে চলমান ছবির জায়গায় বসবে)
+      type: image
+  - name: experience
+    label: 'অভিজ্ঞতা ও অন্যান্য প্রশিক্ষণ: যোগ, বদল, মুছুন'
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{place_bn}'
+    fields:
+    - name: place_bn
+      label: প্রতিষ্ঠান (বাংলা)
+      type: string
+    - name: place_en
+      label: প্রতিষ্ঠান (English)
+      type: string
+    - name: text_bn
+      label: বর্ণনা (বাংলা)
+      type: string
+    - name: text_en
+      label: বর্ণনা (English)
+      type: string
+    - name: animation
+      label: চলমান ছবি
+      type: select
+      options:
+        values:
+        - value: mobile
+          label: মোবাইল মেরামত
+        - value: electronics
+          label: সার্কিট
+        - value: house
+          label: ঘরের বাতি
+        - value: fish
+          label: মাছ
+        - value: solar
+          label: সোলার
+        - value: gear
+          label: গিয়ার
+        - value: welding
+          label: ওয়েল্ডিং
+        - value: computer
+          label: কম্পিউটার
+    - name: image
+      label: নিজের ছবি (দিলে চলমান ছবির জায়গায় বসবে)
+      type: image
+  - name: languages
+    label: 'ভাষা: যোগ, বদল, মুছুন'
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}'
+    fields:
+    - name: letter
+      label: অক্ষর
+      type: string
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+    - name: level_bn
+      label: দক্ষতার মাত্রা (বাংলা)
+      type: string
+    - name: level_en
+      label: দক্ষতার মাত্রা (English)
+      type: string
+  - name: contact_more
+    label: 'যোগাযোগের নতুন উপায়: ফোন, WhatsApp, ঠিকানা'
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}'
+    fields:
+    - name: type
+      label: ধরন
+      type: select
+      options:
+        values:
+        - value: phone
+          label: ফোন
+        - value: whatsapp
+          label: WhatsApp
+        - value: email
+          label: ইমেইল
+        - value: link
+          label: লিংক
+        - value: text
+          label: শুধু লেখা
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+    - name: value
+      label: নম্বর, ইমেইল, লিংক বা লেখা
+      type: string
+  - name: profiles
+    label: ব্যক্তিগত প্রোফাইল
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}'
+    fields:
+    - name: platform
+      label: ধরন
+      type: select
+      options:
+        values:
+        - value: facebook
+          label: Facebook
+        - value: instagram
+          label: Instagram
+        - value: x
+          label: X (Twitter)
+        - value: linkedin
+          label: LinkedIn
+        - value: youtube
+          label: YouTube
+        - value: tiktok
+          label: TikTok
+        - value: whatsapp
+          label: WhatsApp
+        - value: telegram
+          label: Telegram
+        - value: threads
+          label: Threads
+        - value: github
+          label: GitHub
+        - value: behance
+          label: Behance
+        - value: pinterest
+          label: Pinterest
+        - value: website
+          label: ওয়েবসাইট
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+    - name: handle
+      label: নিচের ছোট লেখা
+      type: string
+    - name: url
+      label: লিংক (https সহ)
+      type: string
+    - name: color
+      label: নিজের রঙের কোড (ফাঁকা রাখলে অফিসিয়াল রঙ)
+      type: string
+  - name: business
+    label: ব্যবসা ও চ্যানেল
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}'
+    fields:
+    - name: platform
+      label: ধরন
+      type: select
+      options:
+        values:
+        - value: facebook
+          label: Facebook
+        - value: instagram
+          label: Instagram
+        - value: x
+          label: X (Twitter)
+        - value: linkedin
+          label: LinkedIn
+        - value: youtube
+          label: YouTube
+        - value: tiktok
+          label: TikTok
+        - value: whatsapp
+          label: WhatsApp
+        - value: telegram
+          label: Telegram
+        - value: threads
+          label: Threads
+        - value: github
+          label: GitHub
+        - value: behance
+          label: Behance
+        - value: pinterest
+          label: Pinterest
+        - value: website
+          label: ওয়েবসাইট
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+    - name: handle
+      label: নিচের ছোট লেখা
+      type: string
+    - name: url
+      label: লিংক (https সহ)
+      type: string
+    - name: color
+      label: নিজের রঙের কোড (ফাঁকা রাখলে অফিসিয়াল রঙ)
+      type: string
+  - name: roles
+    label: পরিচিতির বদলানো পরিচয় (৪টা পর্যন্ত)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}'
+    fields:
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+  - name: highlights
+    label: চলন্ত লেখা ও ট্যাগ
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{bn}'
+    fields:
+    - name: bn
+      label: বাংলা
+      type: string
+    - name: en
+      label: English
+      type: string
+  - name: labels
+    label: 'ছোট লেখা: মেনু, শিরোনাম, বোতাম, লোগো'
+    type: object
+    fields:
+    - name: home_bn
+      label: 'মেনু: হোম (বাংলা)'
+      type: string
+    - name: home_en
+      label: 'মেনু: হোম (English)'
+      type: string
+    - name: menu_about_bn
+      label: 'মেনু: পরিচিতি (বাংলা)'
+      type: string
+    - name: menu_about_en
+      label: 'মেনু: পরিচিতি (English)'
+      type: string
+    - name: menu_work_bn
+      label: 'মেনু: সেবা (বাংলা)'
+      type: string
+    - name: menu_work_en
+      label: 'মেনু: সেবা (English)'
+      type: string
+    - name: menu_skills_bn
+      label: 'মেনু: দক্ষতা (বাংলা)'
+      type: string
+    - name: menu_skills_en
+      label: 'মেনু: দক্ষতা (English)'
+      type: string
+    - name: menu_education_bn
+      label: 'মেনু: শিক্ষা (বাংলা)'
+      type: string
+    - name: menu_education_en
+      label: 'মেনু: শিক্ষা (English)'
+      type: string
+    - name: menu_training_bn
+      label: 'মেনু: প্রশিক্ষণ (বাংলা)'
+      type: string
+    - name: menu_training_en
+      label: 'মেনু: প্রশিক্ষণ (English)'
+      type: string
+    - name: menu_languages_bn
+      label: 'মেনু: ভাষা (বাংলা)'
+      type: string
+    - name: menu_languages_en
+      label: 'মেনু: ভাষা (English)'
+      type: string
+    - name: menu_contact_bn
+      label: 'মেনু: যোগাযোগ (বাংলা)'
+      type: string
+    - name: menu_contact_en
+      label: 'মেনু: যোগাযোগ (English)'
+      type: string
+    - name: intro_bn
+      label: নামের আগের শব্দ (বাংলা)
+      type: string
+    - name: intro_en
+      label: নামের আগের শব্দ (English)
+      type: string
+    - name: button1_bn
+      label: প্রথম বোতাম (বাংলা)
+      type: string
+    - name: button1_en
+      label: প্রথম বোতাম (English)
+      type: string
+    - name: button2_bn
+      label: দ্বিতীয় বোতাম (বাংলা)
+      type: string
+    - name: button2_en
+      label: দ্বিতীয় বোতাম (English)
+      type: string
+    - name: subscribers_bn
+      label: সাবস্ক্রাইবারের নিচের লেখা (বাংলা)
+      type: string
+    - name: subscribers_en
+      label: সাবস্ক্রাইবারের নিচের লেখা (English)
+      type: string
+    - name: customers_bn
+      label: গ্রাহকের নিচের লেখা (বাংলা)
+      type: string
+    - name: customers_en
+      label: গ্রাহকের নিচের লেখা (English)
+      type: string
+    - name: customers2_bn
+      label: পরিচিতিতে গ্রাহকের লেখা (বাংলা)
+      type: string
+    - name: customers2_en
+      label: পরিচিতিতে গ্রাহকের লেখা (English)
+      type: string
+    - name: years_bn
+      label: বছরের নিচের লেখা (বাংলা)
+      type: string
+    - name: years_en
+      label: বছরের নিচের লেখা (English)
+      type: string
+    - name: title_about_bn
+      label: 'শিরোনাম: পরিচিতি (বাংলা)'
+      type: string
+    - name: title_about_en
+      label: 'শিরোনাম: পরিচিতি (English)'
+      type: string
+    - name: title_work_bn
+      label: 'শিরোনাম: সেবা (বাংলা)'
+      type: string
+    - name: title_work_en
+      label: 'শিরোনাম: সেবা (English)'
+      type: string
+    - name: title_skills_bn
+      label: 'শিরোনাম: দক্ষতা (বাংলা)'
+      type: string
+    - name: title_skills_en
+      label: 'শিরোনাম: দক্ষতা (English)'
+      type: string
+    - name: title_education_bn
+      label: 'শিরোনাম: শিক্ষা (বাংলা)'
+      type: string
+    - name: title_education_en
+      label: 'শিরোনাম: শিক্ষা (English)'
+      type: string
+    - name: title_training_bn
+      label: 'শিরোনাম: প্রশিক্ষণ (বাংলা)'
+      type: string
+    - name: title_training_en
+      label: 'শিরোনাম: প্রশিক্ষণ (English)'
+      type: string
+    - name: title_languages_bn
+      label: 'শিরোনাম: ভাষা (বাংলা)'
+      type: string
+    - name: title_languages_en
+      label: 'শিরোনাম: ভাষা (English)'
+      type: string
+    - name: title_contact_bn
+      label: 'শিরোনাম: যোগাযোগ (বাংলা)'
+      type: string
+    - name: title_contact_en
+      label: 'শিরোনাম: যোগাযোগ (English)'
+      type: string
+    - name: special_bn
+      label: বিশেষ প্রশিক্ষণ লেখা (বাংলা)
+      type: string
+    - name: special_en
+      label: বিশেষ প্রশিক্ষণ লেখা (English)
+      type: string
+    - name: group1_bn
+      label: লিংকের প্রথম ভাগ (বাংলা)
+      type: string
+    - name: group1_en
+      label: লিংকের প্রথম ভাগ (English)
+      type: string
+    - name: group2_bn
+      label: লিংকের দ্বিতীয় ভাগ (বাংলা)
+      type: string
+    - name: group2_en
+      label: লিংকের দ্বিতীয় ভাগ (English)
+      type: string
+    - name: copy_bn
+      label: কপি বোতাম (বাংলা)
+      type: string
+    - name: copy_en
+      label: কপি বোতাম (English)
+      type: string
+    - name: copied_bn
+      label: কপি হওয়ার পর (বাংলা)
+      type: string
+    - name: copied_en
+      label: কপি হওয়ার পর (English)
+      type: string
+    - name: logo_small
+      label: লোগোর ছোট লেখা
+      type: string
+    - name: logo_big
+      label: লোগোর বড় লেখা
+      type: string
+    - name: portrait1
+      label: ছবির পেছনের লেখা ১
+      type: string
+    - name: portrait2
+      label: ছবির পেছনের লেখা ২
+      type: string
+    - name: site_title
+      label: ব্রাউজার ট্যাবের নাম
+      type: string
+    - name: copyright_bn
+      label: একদম নিচের কপিরাইট লাইন (বাংলা)
+      type: string
+      description: '{year} লিখলে চলতি সাল নিজে বসবে'
+    - name: copyright_en
+      label: একদম নিচের কপিরাইট লাইন (English)
+      type: string
+    - name: button1_link
+      label: প্রথম বোতামের লিংক
+      type: string
+      description: 'সেকশনের নাম যেমন #work, বা https লিংক'
+    - name: button2_link
+      label: দ্বিতীয় বোতামের লিংক
+      type: string
+  - name: extra
+    label: নতুন সেকশন যোগ করুন
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title_bn}'
+    fields:
+    - name: type
+      label: ধরন
+      type: select
+      options:
+        values:
+        - value: cards
+          label: কার্ড বা ছবির গ্যালারি
+        - value: youtube
+          label: ইউটিউব ভিডিও
+        - value: text
+          label: শুধু লেখা ও ছবি
+        - value: numbers
+          label: বড় সংখ্যা
+        - value: faq
+          label: প্রশ্ন ও উত্তর
+        - value: buttons
+          label: লিংকের বোতাম
+        - value: bars
+          label: নতুন দক্ষতার বার
+        - value: timeline
+          label: ধাপে ধাপে তালিকা
+        - value: form
+          label: 'Google Form: যোগাযোগ বা অর্ডার'
+        - value: map
+          label: Google Map
+    - name: after
+      label: কোন সেকশনের পরে বসবে
+      type: select
+      options:
+        values:
+        - value: top
+          label: প্রথম পাতা
+        - value: about
+          label: পরিচিতি
+        - value: work
+          label: সেবাসমূহ
+        - value: skills
+          label: দক্ষতা
+        - value: education
+          label: শিক্ষা
+        - value: training
+          label: প্রশিক্ষণ
+        - value: languages
+          label: ভাষা
+        - value: contact
+          label: যোগাযোগ
+    - name: background
+      label: পটভূমি
+      type: select
+      options:
+        values:
+        - value: light
+          label: হালকা
+        - value: dark
+          label: গাঢ়
+        - value: accent
+          label: মূল রঙ
+    - name: menu
+      label: উপরের মেনুতে দেখাবে
+      type: boolean
+    - name: id
+      label: ইংরেজি ছোট নাম (যেমন gallery)
+      type: string
+    - name: title_bn
+      label: শিরোনাম (বাংলা)
+      type: string
+    - name: title_en
+      label: শিরোনাম (English)
+      type: string
+    - name: text_bn
+      label: লেখা (বাংলা)
+      type: text
+    - name: text_en
+      label: লেখা (English)
+      type: text
+    - name: image
+      label: বড় ছবি
+      type: image
+    - name: items
+      label: ভেতরের জিনিস
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title_bn}'
+      fields:
+      - name: title_bn
+        label: নাম, প্রশ্ন বা সংখ্যা (বাংলা)
+        type: string
+      - name: title_en
+        label: নাম, প্রশ্ন বা সংখ্যা (English)
+        type: string
+      - name: text_bn
+        label: বর্ণনা বা উত্তর (বাংলা)
+        type: text
+      - name: text_en
+        label: বর্ণনা বা উত্তর (English)
+        type: text
+      - name: image
+        label: ছবি
+        type: image
+      - name: link
+        label: লিংক (ইউটিউব লিংকও এখানে)
+        type: string
+        description: ভিডিও, ফর্ম বা ম্যাপের লিংক। দক্ষতার বারে এখানে শতাংশ লিখুন, যেমন 80
+- name: design
+  label: ডিজাইন, ফন্ট ও অ্যানিমেশন
+  type: file
+  path: design.json
+  format: json
+  fields:
+  - name: logo
+    label: লোগো
+    type: object
+    fields:
+    - name: image
+      label: নতুন লোগো (ফাঁকা রাখলে এখনকার লোগো)
+      type: image
+      description: পেছন ছাড়া PNG। চওড়া লোগো 600×200, চৌকো লোগো 300×300 পিক্সেল। মেনুর পেছন কালো, তাই হালকা রঙের লোগো দিন
+    - name: height
+      label: লোগোর উচ্চতা, পিক্সেল
+      type: number
+      options:
+        min: 20
+        max: 60
+    - name: show_text
+      label: লোগোর পাশের নাম দেখাবে
+      type: boolean
+    - name: tab_icon
+      label: ব্রাউজার ট্যাবের আইকন
+      type: image
+      description: চৌকো PNG, 128×128 পিক্সেল
+  - name: fonts
+    label: ফন্ট
+    type: object
+    fields:
+    - name: name_bn
+      label: নামের বাংলা ফন্ট
+      type: select
+      options:
+        values:
+        - value: Galada
+          label: Galada
+        - value: Hind Siliguri
+          label: Hind Siliguri
+        - value: Noto Serif Bengali
+          label: Noto Serif Bengali
+        - value: Noto Sans Bengali
+          label: Noto Sans Bengali
+        - value: Anek Bangla
+          label: Anek Bangla
+        - value: Baloo Da 2
+          label: Baloo Da 2
+        - value: Alkatra
+          label: Alkatra
+        - value: Atma
+          label: Atma
+        - value: Mina
+          label: Mina
+        - value: Tiro Bangla
+          label: Tiro Bangla
+    - name: name_en
+      label: নামের ইংরেজি ফন্ট
+      type: select
+      options:
+        values:
+        - value: Lobster
+          label: Lobster
+        - value: Unbounded
+          label: Unbounded
+        - value: Manrope
+          label: Manrope
+        - value: Poppins
+          label: Poppins
+        - value: Montserrat
+          label: Montserrat
+        - value: Outfit
+          label: Outfit
+        - value: Raleway
+          label: Raleway
+        - value: Oswald
+          label: Oswald
+        - value: Bebas Neue
+          label: Bebas Neue
+        - value: Playfair Display
+          label: Playfair Display
+        - value: Righteous
+          label: Righteous
+        - value: Kaushan Script
+          label: Kaushan Script
+        - value: Pacifico
+          label: Pacifico
+        - value: Dancing Script
+          label: Dancing Script
+        - value: Audiowide
+          label: Audiowide
+        - value: Orbitron
+          label: Orbitron
+        - value: Syne
+          label: Syne
+        - value: Alkatra
+          label: Alkatra
+    - name: heading_bn
+      label: শিরোনামের বাংলা ফন্ট
+      type: select
+      options:
+        values:
+        - value: Noto Serif Bengali
+          label: Noto Serif Bengali
+        - value: Galada
+          label: Galada
+        - value: Hind Siliguri
+          label: Hind Siliguri
+        - value: Noto Sans Bengali
+          label: Noto Sans Bengali
+        - value: Anek Bangla
+          label: Anek Bangla
+        - value: Baloo Da 2
+          label: Baloo Da 2
+        - value: Alkatra
+          label: Alkatra
+        - value: Atma
+          label: Atma
+        - value: Mina
+          label: Mina
+        - value: Tiro Bangla
+          label: Tiro Bangla
+    - name: heading_en
+      label: শিরোনামের ইংরেজি ফন্ট
+      type: select
+      options:
+        values:
+        - value: Unbounded
+          label: Unbounded
+        - value: Lobster
+          label: Lobster
+        - value: Manrope
+          label: Manrope
+        - value: Poppins
+          label: Poppins
+        - value: Montserrat
+          label: Montserrat
+        - value: Outfit
+          label: Outfit
+        - value: Raleway
+          label: Raleway
+        - value: Oswald
+          label: Oswald
+        - value: Bebas Neue
+          label: Bebas Neue
+        - value: Playfair Display
+          label: Playfair Display
+        - value: Righteous
+          label: Righteous
+        - value: Kaushan Script
+          label: Kaushan Script
+        - value: Pacifico
+          label: Pacifico
+        - value: Dancing Script
+          label: Dancing Script
+        - value: Audiowide
+          label: Audiowide
+        - value: Orbitron
+          label: Orbitron
+        - value: Syne
+          label: Syne
+        - value: Alkatra
+          label: Alkatra
+    - name: body_bn
+      label: সাধারণ লেখার বাংলা ফন্ট
+      type: select
+      options:
+        values:
+        - value: Hind Siliguri
+          label: Hind Siliguri
+        - value: Noto Sans Bengali
+          label: Noto Sans Bengali
+        - value: Anek Bangla
+          label: Anek Bangla
+        - value: Baloo Da 2
+          label: Baloo Da 2
+        - value: Noto Serif Bengali
+          label: Noto Serif Bengali
+        - value: Tiro Bangla
+          label: Tiro Bangla
+        - value: Mina
+          label: Mina
+    - name: body_en
+      label: সাধারণ লেখার ইংরেজি ফন্ট
+      type: select
+      options:
+        values:
+        - value: Manrope
+          label: Manrope
+        - value: Poppins
+          label: Poppins
+        - value: Outfit
+          label: Outfit
+        - value: Montserrat
+          label: Montserrat
+        - value: Raleway
+          label: Raleway
+    - name: name_size
+      label: নামের মাপ, শতাংশ
+      type: number
+      options:
+        min: 50
+        max: 150
+    - name: heading_size
+      label: শিরোনামের মাপ, শতাংশ
+      type: number
+      options:
+        min: 60
+        max: 150
+  - name: colors
+    label: রঙ
+    type: object
+    fields:
+    - name: palette
+      label: মূল রঙ
+      type: select
+      options:
+        values:
+        - value: orange
+          label: কমলা
+        - value: gold
+          label: সোনালি
+        - value: blue
+          label: নীল
+        - value: green
+          label: সবুজ
+        - value: purple
+          label: বেগুনি
+        - value: red
+          label: লাল
+        - value: pink
+          label: গোলাপি
+    - name: custom
+      label: 'নিজের রঙের কোড, যেমন #ff951f (ফাঁকা রাখা যায়)'
+      type: string
+    - name: theme
+      label: শুরুতে কোন মোড
+      type: select
+      options:
+        values:
+        - value: auto
+          label: ফোন যেমন আছে
+        - value: light
+          label: লাইট
+        - value: dark
+          label: ডার্ক
+    - name: language
+      label: শুরুতে কোন ভাষা
+      type: select
+      options:
+        values:
+        - value: bn
+          label: বাংলা
+        - value: en
+          label: English
+    - name: name_first
+      label: নামের প্রথম অংশের রঙ (ফাঁকা রাখা যায়)
+      type: string
+    - name: name_last
+      label: নামের শেষ অংশের রঙ (ফাঁকা রাখা যায়)
+      type: string
+    - name: second
+      label: দ্বিতীয় রঙ (ফাঁকা রাখা যায়)
+      type: string
+    - name: page_light
+      label: লাইট মোডের পটভূমি (ফাঁকা রাখা যায়)
+      type: string
+    - name: page_dark
+      label: ডার্ক মোডের পটভূমি (ফাঁকা রাখা যায়)
+      type: string
+    - name: block
+      label: গাঢ় সেকশনের রঙ (গাঢ় রঙই দিন) (ফাঁকা রাখা যায়)
+      type: string
+  - name: sizes
+    label: মাপ
+    type: object
+    fields:
+    - name: text
+      label: সাধারণ লেখা, শতাংশ
+      type: number
+      options:
+        min: 80
+        max: 140
+    - name: about_photo
+      label: পরিচিতির ছবি, শতাংশ
+      type: number
+      options:
+        min: 60
+        max: 150
+    - name: hero_photo
+      label: প্রথম পাতার ছবি, শতাংশ
+      type: number
+      options:
+        min: 60
+        max: 120
+  - name: animations
+    label: অ্যানিমেশন
+    type: object
+    fields:
+    - name: opening
+      label: সাইট খোলার সময়
+      type: select
+      options:
+        values:
+        - value: bars
+          label: পাঁচ ফালির পর্দা
+        - value: slide
+          label: এক পাশে সরা পর্দা
+        - value: fade
+          label: ধীরে ফুটে ওঠা
+        - value: none
+          label: বন্ধ
+    - name: name
+      label: নাম
+      type: select
+      options:
+        values:
+        - value: glitch
+          label: মসৃণ গ্লিচ
+        - value: sharp
+          label: তীব্র গ্লিচ
+        - value: wave
+          label: ঢেউ
+        - value: shine
+          label: আলোর ঝলক
+        - value: swing
+          label: দোল
+        - value: none
+          label: বন্ধ
+    - name: helmet
+      label: হেলমেট
+      type: select
+      options:
+        values:
+        - value: dissolve
+          label: টুকরো হয়ে মেলানো
+        - value: fade
+          label: ধীরে মেলানো
+        - value: lift
+          label: উপরে উঠে যাওয়া
+        - value: slices
+          label: ফালি হয়ে সরা
+        - value: zoom
+          label: বড় হয়ে মেলানো
+        - value: none
+          label: হেলমেট ছাড়া
+    - name: numbers
+      label: সংখ্যা
+      type: select
+      options:
+        values:
+        - value: roll
+          label: কাউন্টারের মতো ঘোরা
+        - value: pop
+          label: লাফিয়ে ওঠা
+        - value: none
+          label: শুধু একবার গোনা
+    - name: quote
+      label: উক্তি
+      type: select
+      options:
+        values:
+        - value: focus
+          label: ঝাপসা থেকে পরিষ্কার
+        - value: rise
+          label: নিচ থেকে ওঠা
+        - value: type
+          label: শব্দ ধরে টাইপ
+        - value: marker
+          label: মূল শব্দে হাইলাইট
+        - value: none
+          label: বন্ধ
+    - name: portrait
+      label: পরিচিতির ছবি
+      type: select
+      options:
+        values:
+        - value: text
+          label: পেছনে চলমান লেখা
+        - value: slats
+          label: পাঁচ ফালিতে রঙ বদল
+        - value: rings
+          label: ছড়িয়ে পড়া বৃত্ত
+        - value: gradient
+          label: চলমান রঙ
+        - value: none
+          label: শুধু ছবি
+    - name: services
+      label: সেবার কার্ড
+      type: select
+      options:
+        values:
+        - value: stack
+          label: একটার ওপর আরেকটা
+        - value: slide
+          label: দুই পাশ থেকে আসা
+        - value: flip
+          label: উল্টে আসা
+        - value: zoom
+          label: বড় হয়ে আসা
+    - name: skills
+      label: দক্ষতা
+      type: select
+      options:
+        values:
+        - value: wave
+          label: দাগে ঢেউ
+        - value: glow
+          label: জ্বলা-নেভা
+        - value: none
+          label: একবার ভরা
+    - name: education
+      label: শিক্ষার হাইলাইট
+      type: select
+      options:
+        values:
+        - value: fill
+          label: অক্ষরে রঙ ভরা
+        - value: marker
+          label: পেছনে রঙের দাগ
+        - value: underline
+          label: নিচে রেখা
+        - value: glow
+          label: উজ্জ্বল আভা
+    - name: training
+      label: প্রশিক্ষণের কার্ড
+      type: select
+      options:
+        values:
+        - value: spotlight
+          label: একে একে সামনে আসা
+        - value: none
+          label: শুধু চলমান ছবি
+    - name: social
+      label: সোশ্যাল মিডিয়ার কার্ড
+      type: select
+      options:
+        values:
+        - value: shine
+          label: আলোর রেখা
+        - value: spread
+          label: আইকন থেকে রঙ ছড়ানো
+        - value: pulse
+          label: চারপাশে ঢেউ
+        - value: float
+          label: হালকা ভাসা
+        - value: none
+          label: বন্ধ
+    - name: reveal
+      label: স্ক্রল করলে সবকিছু আসা
+      type: select
+      options:
+        values:
+        - value: up
+          label: নিচ থেকে
+        - value: fade
+          label: শুধু ফুটে ওঠা
+        - value: zoom
+          label: বড় হয়ে
+        - value: left
+          label: বাঁ পাশ থেকে
+        - value: flip
+          label: উল্টে
+        - value: blur
+          label: ঝাপসা থেকে
+    - name: helmet_seconds
+      label: হেলমেট কত সেকেন্ড থাকবে
+      type: number
+      options:
+        min: 1
+        max: 60
+    - name: ticker_seconds
+      label: চলন্ত লেখার এক চক্কর, সেকেন্ড
+      type: number
+      options:
+        min: 8
+        max: 120
+  - name: hero
+    label: প্রথম পাতার ছবি ও হেলমেট
+    type: object
+    fields:
+    - name: photo
+      label: নতুন ছবি (পেছন ছাড়া PNG, ফাঁকা রাখলে এখনকার ছবি)
+      type: image
+    - name: helmet_size
+      label: হেলমেটের মাপ, শতাংশ
+      type: number
+      options:
+        min: 30
+        max: 200
+    - name: helmet_x
+      label: হেলমেট ডানে-বাঁয়ে
+      type: number
+      options:
+        min: -50
+        max: 50
+    - name: helmet_y
+      label: হেলমেট উপরে-নিচে
+      type: number
+      options:
+        min: -50
+        max: 50
+    - name: helmet_image
+      label: নিজের হেলমেট বা মাস্ক
+      type: image
+      description: পেছন ছাড়া PNG, 1122×1000 পিক্সেল
+  - name: show
+    label: কোনটা দেখাবে, কোনটা লুকাবে
+    type: object
+    fields:
+    - name: language_button
+      label: ভাষা বদলের বোতাম
+      type: boolean
+    - name: dark_button
+      label: ডার্ক মোডের সুইচ
+      type: boolean
+    - name: menu
+      label: উপরের মেনু
+      type: boolean
+    - name: numbers
+      label: প্রথম পাতার সংখ্যা
+      type: boolean
+    - name: quote
+      label: উক্তি
+      type: boolean
+    - name: tags
+      label: প্রথম পাতার ট্যাগ
+      type: boolean
+    - name: buttons
+      label: দুটো বোতাম
+      type: boolean
+    - name: ticker
+      label: চলন্ত লেখা
+      type: boolean
+    - name: role
+      label: বদলানো পরিচয়
+      type: boolean
+  - name: sections
+    label: সেকশনের ক্রম, দেখানো বা লুকানো
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{id}'
+    fields:
+    - name: id
+      label: সেকশন
+      type: select
+      options:
+        values:
+        - value: about
+          label: পরিচিতি
+        - value: work
+          label: সেবাসমূহ
+        - value: skills
+          label: দক্ষতা
+        - value: education
+          label: শিক্ষা
+        - value: training
+          label: প্রশিক্ষণ
+        - value: languages
+          label: ভাষা
+        - value: contact
+          label: যোগাযোগ
+    - name: show
+      label: দেখাবে
+      type: boolean
+  - name: custom_css
+    label: বাড়তি CSS (শুধু জানা থাকলে)
+    type: text
