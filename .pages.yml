@@ -1213,6 +1213,14 @@ content:
       type: select
       options:
         values:
+        - value: tags
+          label: কাজের ট্যাগ
+        - value: circuit
+          label: ইলেকট্রনিক সার্কিট
+        - value: blob
+          label: ঢেউ খেলানো রঙ
+        - value: tiles
+          label: নড়া টাইলস
         - value: studio
           label: স্টুডিওর আলো
         - value: text
