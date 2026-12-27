@@ -1213,6 +1213,8 @@ content:
       type: select
       options:
         values:
+        - value: room
+          label: ঝাপসা কাজের ঘর
         - value: tags
           label: কাজের ট্যাগ
         - value: circuit
