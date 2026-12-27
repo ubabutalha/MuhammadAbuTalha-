@@ -201,6 +201,31 @@
       "picture": "social",
       "image": "",
       "color": ""
+    },
+    {
+      "title_bn": "ওয়েব ও অ্যাপ ডেভেলপমেন্ট",
+      "title_en": "Web and app development",
+      "text_bn": "ব্যক্তিগত ও ব্যবসায়িক ব্যবহারের জন্য আধুনিক, মোবাইল-উপযোগী ওয়েবসাইট ও অ্যাপ তৈরি করি।",
+      "text_en": "I build modern, mobile-friendly websites and apps for personal and business use.",
+      "tags": [
+        {
+          "bn": "ওয়েবসাইট",
+          "en": "Websites"
+        },
+        {
+          "bn": "মোবাইল অ্যাপ",
+          "en": "Mobile apps"
+        },
+        {
+          "bn": "পোর্টফোলিও সাইট",
+          "en": "Portfolio sites"
+        }
+      ],
+      "link": "",
+      "link_text": "",
+      "picture": "code",
+      "image": "",
+      "color": "#ffd49c"
     }
   ],
   "software": [
@@ -236,6 +261,11 @@
       "bn": "ডিজিটাল অ্যাডভার্টাইজিং",
       "en": "Digital advertising",
       "percent": 70
+    },
+    {
+      "bn": "ওয়েব ও অ্যাপ ডেভেলপমেন্ট",
+      "en": "Web and app development",
+      "percent": 35
     }
   ],
   "education": [

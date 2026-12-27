@@ -171,6 +171,8 @@ content:
           label: ডিজাইন
         - value: social
           label: সোশ্যাল মিডিয়া
+        - value: code
+          label: কোড ও ওয়েবসাইট
     - name: image
       label: নিজের ছবি (দিলে চলমান ছবির জায়গায় বসবে)
       type: image
