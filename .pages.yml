@@ -1213,6 +1213,8 @@ content:
       type: select
       options:
         values:
+        - value: studio
+          label: স্টুডিওর আলো
         - value: text
           label: পেছনে চলমান লেখা
         - value: slats
